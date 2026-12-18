@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Habitly — Daily Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand" id="brandBtn" title="Go to Dashboard"><span class="brandmark">✦</span><span>habitly</span></div>
+    <div class="profile" id="profileBtn" title="Edit profile">
+      <div class="avatar" id="avatarInitial">M</div>
+      <div><b id="profileName">Manpreet Singh</b><small id="profileSub">Personal workspace</small></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">WORKSPACE</div>
+      <a class="active" href="#dashboard" data-view="dashboard">▦ &nbsp; Dashboard</a>
+      <a href="#habits" data-view="habits">✓ &nbsp; My habits</a>
+      <a href="#analytics" data-view="analytics">▤ &nbsp; Progress</a>
+      <a href="#settings" data-view="settings">⚙ &nbsp; Settings</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="quote" id="quoteBox" title="Click for a new quote">“Small steps every day<br>lead to big changes.”</div>
+      <div class="side-help">Need a fresh start? Begin with one habit.</div>
+    </div>
+  </aside>
+
+  <main id="mainContent">
+    <header>
+      <div>
+        <span class="eyebrow" id="dateLabel"></span>
+        <h1 id="greeting">Good morning, Manpreet ☀️</h1>
+        <p id="headerSub">Let's make today count. Your progress is built one small win at a time.</p>
+      </div>
+      <button class="primary" id="addBtn">＋ Add habit</button>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <div class="view active" id="view-dashboard">
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-label">Habits today <span>◉</span></div>
+          <strong><span id="countToday">0</span> <small id="totalToday">/ 0</small></strong>
+          <div class="stat-foot">Keep your momentum</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Completion rate <span>↗</span></div>
+          <strong id="rate">0%</strong>
+          <div class="stat-foot">Today's progress</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Current streak <span>♨</span></div>
+          <strong><span id="currentStreak">6</span> <small>days</small></strong>
+          <div class="stat-foot">You're on a roll!</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Best streak <span>🏆</span></div>
+          <strong><span id="bestStreak">14</span> <small>days</small></strong>
+          <div class="stat-foot">Personal record</div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card habits-card">
+          <div class="card-head">
+            <div>
+              <h2>Today's habits</h2>
+              <p>Make each check-in a small victory.</p>
+            </div>
+            <span class="date-chip" id="todayChip"></span>
+          </div>
+          <div id="habitList" class="habit-list"></div>
+          <div class="progressbar"><span id="bar"></span></div>
+          <div class="progress-caption">
+            <span id="progressText"></span>
+            <span id="progressPct"></span>
+          </div>
+        </div>
+
+        <div class="card week-card">
+          <div class="card-head">
+            <div>
+              <h2>This week</h2>
+              <p>Your consistency at a glance.</p>
+            </div>
+            <button class="soft" id="weekFilterBtn">This week ▾</button>
+          </div>
+          <div class="week" id="week"></div>
+          <div class="week-summary">
+            <div><b id="weekRate">—</b><small id="weekRateLabel">Weekly completion</small></div>
+            <div><b id="activeDays">5/7</b><small>Active days</small></div>
+            <div><b id="weekDelta" class="green">+12%</b><small id="weekDeltaLabel">vs last week</small></div>
+          </div>
+        </div>
+
+        <div class="card focus-card">
+          <div class="focus-icon">🌱</div>
+          <div>
+            <h2>Your focus this week</h2>
+            <p id="weeklyTipText">Consistency over perfection. Even a small action counts toward the person you're becoming.</p>
+          </div>
+          <span class="tag" id="tipRefreshBtn" title="Click for another tip">WEEKLY TIP ↻</span>
+        </div>
+
+        <div class="card goals-card">
+          <div class="card-head">
+            <div>
+              <h2>Habit categories</h2>
+              <p>How your routines are balanced</p>
+            </div>
+          </div>
+          <div id="categories"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MY HABITS VIEW -->
+    <div class="view" id="view-habits">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Manage all habits</h2>
+            <p>Filter, edit, toggle, or delete your daily habits.</p>
+          </div>
+          <div class="filter-group" id="catFilters">
+            <button class="chip active" data-cat="All">All</button>
+            <button class="chip" data-cat="Learning">Learning</button>
+            <button class="chip" data-cat="Health">Health</button>
+            <button class="chip" data-cat="Mindfulness">Mindfulness</button>
+            <button class="chip" data-cat="Personal">Personal</button>
+          </div>
+        </div>
+        <div id="allHabitsList" class="habit-list"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESS / ANALYTICS VIEW -->
+    <div class="view" id="view-analytics">
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Category completion</h2>
+              <p>Visual breakdown of today's progress by category.</p>
+            </div>
+          </div>
+          <div id="analyticsBars" class="analytics-bars"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Weekly activity log</h2>
+              <p>Click any day on the dashboard to toggle its status.</p>
+            </div>
+          </div>
+          <div id="analyticsSummary" class="week-summary" style="border-top:0;padding-top:10px;"></div>
+          <div class="progressbar" style="margin-top:22px;"><span id="analyticsTotalBar"></span></div>
+          <div class="progress-caption">
+            <span>Overall completion today</span>
+            <span id="analyticsTotalPct">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div class="view" id="view-settings">
+      <div class="grid">
+        <div class="card">
+          <h2>Profile settings</h2>
+          <p style="margin-bottom:16px;">Personalize your workspace greeting and display name.</p>
+          <label class="field-label">Display name</label>
+          <input class="field-input" id="settingsName" placeholder="Your name">
+          <label class="field-label">Workspace subtitle</label>
+          <input class="field-input" id="settingsSub" placeholder="Personal workspace">
+          <button class="primary" id="saveProfileBtn">Save profile</button>
+        </div>
+        <div class="card">
+          <h2>Data &amp; storage</h2>
+          <p style="margin-bottom:16px;">All habits are saved automatically in your browser's localStorage.</p>
+          <div class="settings-actions">
+            <button class="soft-btn" id="resetTodayBtn">↺ Reset today's check-ins</button>
+            <button class="soft-btn" id="exportDataBtn">↓ Export habits (JSON)</button>
+            <button class="danger-btn" id="resetDefaultsBtn">✕ Restore default habits</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Made for progress, not perfection.</span>
+      <span>Habitly · Personal tracker</span>
+    </footer>
+  </main>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" id="close">×</button>
+    <h2 id="modalTitle">Add a new habit</h2>
+    <p id="modalSub">Choose something small that you can repeat.</p>
+    <input id="habitName" placeholder="e.g. Read for 20 minutes" maxlength="60">
+    <select id="habitCat">
+      <option>Learning</option>
+      <option>Health</option>
+      <option>Mindfulness</option>
+      <option>Personal</option>
+    </select>
+    <button class="primary full" id="save">Save habit</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
